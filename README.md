@@ -1,4 +1,4 @@
-# Project ACCESS 2.0 — Day 27
+# Where Is My Protein? — Amul Protein Intelligence
 
 ## What changed
 - Expanded the Amul consumer selector to 25 catalogue configurations and added a 12 Dec 2026 official-catalogue snapshot while retaining the 26 Nov 2026 snapshot. The new snapshot is a manual research capture, not a live connector.
