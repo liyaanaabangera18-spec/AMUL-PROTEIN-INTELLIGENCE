@@ -1,66 +1,56 @@
-# Project ACCESS — Amul Protein Intelligence
+# Project ACCESS 2.0 — Day 27
 
-**Research beta | Business analytics | Consumer accessibility**
-
-Project ACCESS examines how Amul can move from affordable protein products to more accessible protein products: easy to discover, locate, purchase, and repeat-purchase.
-
-## Strategic framework
-
-- **A — Assortment visibility:** make the right products and pack sizes easier to discover.
-- **C — Channel expansion:** assess where consumers can find the portfolio across channels.
-- **C — Consumer discovery:** understand awareness, product discovery, and purchase barriers.
-- **E — Entry-pack accessibility:** evaluate existing lower-upfront-cost packs before recommending new formats.
-- **S — Stock intelligence:** distinguish catalogue status from verified local orderability.
-- **S — Service and satisfaction:** learn from consented consumer feedback and service signals.
-
-## What the evidence says — and does not say
-
-The research combines catalogue snapshots, pack-price calculations, a small provisional consumer-feedback sample, and a structured local availability-check design.
-
-Important limitations are built into the interpretation:
-
-- A catalogue listing or catalogue-level sold-out flag is **not** proof of stock availability or a stockout in a particular city or PIN code.
-- The planned 150 product/city/channel checks did not produce verified local orderability evidence in the consolidated dataset. They must not be presented as 150 stockouts.
-- Consumer and social observations are exploratory, small-sample, and non-representative. They are not estimates of all Amul consumers.
-- No live retailer inventory, social listening, or external data feed is configured in this research beta.
-
-## Research beta scope
-
-The intended application includes:
-1. Consumer demand/feedback submission with a clear consent notice and limited retention.
-2. Management intelligence views for catalogue, pricing, availability evidence, and consumer signals.
-3. Pilot economics and operational recommendations.
-
-The pilot sequence is deliberately conservative: improve discovery of existing entry packs, verify exact SKU-by-PIN availability, then test controlled channel and replenishment interventions against a measured baseline.
+## What changed
+- Expanded the Amul consumer selector to 25 catalogue configurations and added a 12 Dec 2026 official-catalogue snapshot while retaining the 26 Nov 2026 snapshot. The new snapshot is a manual research capture, not a live connector.
+- Added Day 27 launch-readiness review and API tests.
+- Added source registry and adapters for HTTPS RSS, CSV and JSON feeds.
+- Added idempotent historical ingestion, refresh-run logging and per-source health/freshness.
+- Added protected manual refresh endpoint (`POST /refresh`).
+- Added optional APScheduler refresh (`ACCESS_SCHEDULER_ENABLED=true`, `ACCESS_REFRESH_HOURS=24`).
+- Added `/refresh/status` and management UI freshness cards.
+- Added GitHub Actions scheduled refresh workflow, Dockerfile and Render deployment blueprint.
 
 ## Run locally
-
-Requirements: Python 3.11 or newer.
+Python 3.10+:
 
 ```bash
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000`.
+Copy `.env.example` to `.env` and set environment variables in your shell. Do not commit real secrets. Run:
 
-On Windows, `START_PROJECT_ACCESS.bat` is provided as a convenience launcher.
+```bash
+uvicorn app:app --reload
+```
+
+On Windows, you can also double-click `START_PROJECT_ACCESS.bat`. Open http://127.0.0.1:8000 and API docs at /docs.
+
+## Configure a source
+Set `ACCESS_SOURCES_JSON` to a JSON array. Supported types:
+- `rss`: public RSS/Atom-like RSS 2.0 feeds, stored as external signals.
+- `csv`: CSV with header row.
+- `json`: JSON array, or object containing `items` (configurable using `items_key`).
+
+For price feeds, set `kind` to `FactPricing` and map source field names with `field_map` (`sku`, `date`, `units`, `price`, `protein_per_unit`; optional `source_url`). The SKU must exist in the product dimension. Only HTTPS URLs are accepted. Configure only sources whose terms and access permissions allow automated retrieval. Do not bypass login, paywalls, CAPTCHAs, rate limits or platform restrictions. Instagram/X and quick-commerce sources may require official APIs or manual evidence imports.
+
+No live source is enabled by default. `sources.example.json` is a template, not a working data source. Therefore this release does not claim fresh market prices or real-time inventory until an authorized source is configured and its first successful run is visible at `/refresh/status`.
+
+## Scheduled refresh
+Option A: set `ACCESS_SCHEDULER_ENABLED=true` on a persistent always-on host. Option B: configure the GitHub Actions workflow with repository variable `ACCESS_API_URL` and secret `ACCESS_ADMIN_TOKEN`. Workflow calls the protected `/refresh` endpoint daily at 02:17 UTC. Do not enable both without a reason.
 
 ## Deployment
+`Dockerfile` and `render.yaml` provide a starting Render deployment. A persistent disk is configured because SQLite on an ephemeral filesystem would lose submissions and history on restart. Render plan and pricing can change; verify before deployment. Configure `ACCESS_ADMIN_TOKEN` and `ACCESS_SOURCES_JSON` privately in the host dashboard. Keep the disk mounted at `/var/data`.
 
-A Render Blueprint file (`render.yaml`) is included in the release package. Deployment still requires publishing the complete application source, connecting the repository to the hosting provider, setting private environment variables, and validating the deployed service. Do not treat this repository README or the research package alone as proof of a live deployment.
+## Important production limitations
+- SQLite is suitable for this initial single-instance release; migrate to managed PostgreSQL before scaling multiple instances or high public traffic.
+- Public demand submissions still need production rate limiting, abuse controls, privacy notice/retention/deletion workflow and operational monitoring before broad public launch.
+- PIN codes are sensitive location signals; restrict access and publish only sufficiently aggregated results.
+- RSS headlines are signals, not validated consumer sentiment. No automated sentiment classification is represented as verified truth.
+- Availability cannot be inferred from missing listings or failed fetches. Inventory needs explicit, location-specific evidence.
+- Recommendations are exploratory and must be validated with Amul/internal data and controlled pilots.
 
-## Privacy and data handling
-
-The application release includes a privacy notice, 90-day demand-submission retention, a deletion route using the private deletion reference returned at submission, and basic request throttling. These controls are appropriate for a limited research beta, not a substitute for a production security/privacy review. Do not submit personal or sensitive information.
-
-## Project status
-
-The repository is being prepared for a public research-beta release. The complete application package and public deployment must be independently verified before the project is described as live.
-
-See `DAY28_RELEASE_NOTES.md` and `PRIVACY_NOTICE.md` in the release package for further details.
+## Day 27 release note
+See `DAY27_LAUNCH_READINESS.md` for the evidence baseline, test results, launch blockers and recommended research-beta wording.

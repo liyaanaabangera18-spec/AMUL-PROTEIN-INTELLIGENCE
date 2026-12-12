@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: project-access
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: access-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ACCESS_DB
+        value: /var/data/access.sqlite
+      - key: ACCESS_SCHEDULER_ENABLED
+        value: "true"
+      - key: ACCESS_REFRESH_HOURS
+        value: "24"
+      - key: ACCESS_ADMIN_TOKEN
+        sync: false
+      - key: ACCESS_SOURCES_JSON
+        sync: false

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "replace-with-authorized-source-id",
+    "type": "rss",
+    "url": "https://REPLACE-WITH-A-PUBLIC-OR-AUTHORIZED-RSS-FEED",
+    "enabled": false
+  },
+  {
+    "id": "replace-with-authorized-price-api",
+    "type": "json",
+    "url": "https://REPLACE-WITH-AUTHORIZED-API-ENDPOINT",
+    "enabled": false,
+    "kind": "FactPricing",
+    "items_key": "items",
+    "field_map": {
+      "sku": "sku",
+      "date": "observed_on",
+      "units": "pack_units",
+      "price": "price_inr",
+      "protein_per_unit": "protein_grams_per_unit"
+    }
+  }
+]
