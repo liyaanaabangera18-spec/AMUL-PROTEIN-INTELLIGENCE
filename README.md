@@ -54,3 +54,11 @@ Option A: set `ACCESS_SCHEDULER_ENABLED=true` on a persistent always-on host. Op
 
 ## Day 27 release note
 See `DAY27_LAUNCH_READINESS.md` for the evidence baseline, test results, launch blockers and recommended research-beta wording.
+
+
+## CEO problem map and voice of customer
+The deployed dashboard now includes:
+- **Voice of customer:** short verbatim excerpts from public consumer discussions, dates, platform, issue theme and links to the original posts. One customer-submitted image is shown with a clear allegation/evidence disclaimer; other image-rich posts link to the original thread so the full image context and authorship remain visible.
+- **CEO problem map:** ten issue areas connected to the available evidence, evidence maturity, accountable business function, recommended action and KPI.
+- **Evidence discipline:** public social posts are qualitative signals, not representative survey results or proof of systemic defects. Customer allegations are not treated as verified product failures. The 150 local availability checks remain unverified.
+- **Platform limitations:** X and Instagram content should be collected through permitted official embeds/APIs or permission-based imports. Do not bypass login, platform restrictions or rate limits. No live social listening feed is configured in this research beta.
