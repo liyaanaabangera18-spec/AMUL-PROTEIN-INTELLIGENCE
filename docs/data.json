@@ -3077,11 +3077,11 @@
       "id": "SOC-002",
       "date": "2026-11-03",
       "platform": "Reddit · r/protein_deals",
-      "theme": "Taste, texture & product experience",
+      "theme": "Taste, texture & satiety",
       "sentiment": "Negative",
       "quote": "This tastes so so bad… felt like I was eating plastic cubes.",
       "source": "https://www.reddit.com/r/protein_deals/comments/1xmmo7i/what_the_hell_was_that/",
-      "evidence": "Individual first-person product review; subjective experience."
+      "evidence": "Individual first-person product review. Other commenters also discussed the serving size and price."
     },
     {
       "id": "SOC-003",
@@ -3089,12 +3089,22 @@
       "platform": "Reddit · r/Fitness_India",
       "theme": "Taste, texture & usage",
       "sentiment": "Mixed",
-      "quote": "The raw taste is meh… it is very dry though.",
+      "quote": "The raw taste is meh… it is very dry tho.",
       "source": "https://www.reddit.com/r/Fitness_India/comments/1xof083/amul_high_protein_cubes_taste_test/",
-      "evidence": "Individual taste test; comments also suggest recipe/use-case adaptations."
+      "evidence": "Individual taste test; comments suggest recipe/use-case adaptations."
     },
     {
       "id": "SOC-004",
+      "date": "2026-11-04",
+      "platform": "Reddit · r/SnacksIndia",
+      "theme": "Product appearance & texture",
+      "sentiment": "Mixed / negative",
+      "quote": "The cubes themselves are quite dry and hard to bite into.",
+      "source": "https://www.reddit.com/r/SnacksIndia/comments/1xngq2b/amul_high_protein_cubes_cheese_flavour_ordered_on/",
+      "evidence": "Customer shared photographs of the actual pack and first-use experience. Open the original post to see the customer images."
+    },
+    {
+      "id": "SOC-005",
       "date": "2026-04-29",
       "platform": "Reddit · r/amulisinstock",
       "theme": "Product quality & complaint resolution",
@@ -3105,7 +3115,7 @@
       "image": "https://external-preview.redd.it/lost-all-trust-in-amul-products-v0-YnhqZzUzYWN0M3lnMc_IKTBKgX66rCR7tG6GheNCDroVCCvdgwqnWfIlTbiR.png?auto=webp&crop=smart&format=pjpg&s=cac78b9a38303667a82d5dfdbca2aa666d0a1c05&width=640"
     },
     {
-      "id": "SOC-005",
+      "id": "SOC-006",
       "date": "2026-12-01",
       "platform": "Reddit · r/amulisinstock",
       "theme": "Mixed product sentiment & availability",
@@ -3115,7 +3125,27 @@
       "evidence": "One consumer discussion; not representative of the customer base."
     },
     {
-      "id": "SOC-006",
+      "id": "SOC-007",
+      "date": "2026-11-30",
+      "platform": "Reddit · r/Fitness_India",
+      "theme": "Whey taste & mixability",
+      "sentiment": "Mixed / positive",
+      "quote": "Amul has been working well for me and I like the taste.",
+      "source": "https://www.reddit.com/r/Fitness_India/comments/1y93wfe/apart_from_availability_are_there_any_issues_with/",
+      "evidence": "Thread contains varied user experiences; other commenters mention taste and mixability preferences."
+    },
+    {
+      "id": "SOC-008",
+      "date": "2026-11-26",
+      "platform": "Reddit · r/AmulPagalHoChukaHai",
+      "theme": "Whey taste, texture & value",
+      "sentiment": "Positive",
+      "quote": "It was AWESOME. I straightaway ordered the 2kg pack.",
+      "source": "https://www.reddit.com/r/AmulPagalHoChukaHai/comments/1y5vz8i/tried_amul_chocolate_whey_protein_first_time_and/",
+      "evidence": "Individual first-time buyer report; comments discuss price and stock availability."
+    },
+    {
+      "id": "SOC-009",
       "date": "2026-11-22",
       "platform": "Financial Standard · reported consumer discussion",
       "theme": "Availability & supply",
