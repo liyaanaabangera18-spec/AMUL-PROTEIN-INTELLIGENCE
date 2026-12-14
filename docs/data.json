@@ -3153,6 +3153,36 @@
       "quote": "Everyone can see them on social media but no one knows where to buy it.",
       "source": "https://www.financialstandard.com/companies/amuls-high-protein-push-runs-into-supply-hurdles",
       "evidence": "Media-reported consumer quote; report describes recurring stock constraints."
+    },
+    {
+      "id": "SOC-010",
+      "date": "2026-11-04",
+      "platform": "Reddit · r/SnacksIndia",
+      "theme": "Texture & product experience",
+      "sentiment": "Negative / mixed",
+      "quote": "The cubes themselves are quite dry and hard to bite into.",
+      "source": "https://www.reddit.com/r/SnacksIndia/comments/1xngq2b/amul_high_protein_cubes_cheese_flavour_ordered_on/",
+      "evidence": "Individual first-use review with customer-shared product photographs. Anecdotal; texture preference varies."
+    },
+    {
+      "id": "SOC-011",
+      "date": "2026-01-27",
+      "platform": "Amul official product review",
+      "theme": "Usage occasion & perceived product experience",
+      "sentiment": "Positive",
+      "quote": "Extra ordinary panner. Mix with with my amul whey to make protein smoothie.",
+      "source": "https://shop.amul.com/en/product/amul-high-protein-paneer-400-g-or-pack-of-24",
+      "evidence": "Public product-page review. Single customer opinion; not representative."
+    },
+    {
+      "id": "SOC-012",
+      "date": "2026-12-02",
+      "platform": "Amul official product review",
+      "theme": "Value, taste & repeat purchase",
+      "sentiment": "Positive",
+      "quote": "This flavored buttermilk is hands down the best protein drink in terms of price and quality.",
+      "source": "https://shop.amul.com/en/product/amul-high-protein-plain-lassi-200-ml-or-pack-of-30",
+      "evidence": "Public product-page review excerpt. Page labels the product plain lassi; reviewer's product naming may be imprecise."
     }
   ],
   "ProblemMap": [
